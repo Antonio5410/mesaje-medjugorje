@@ -10,6 +10,7 @@ const MONTHS = {
 
 const btnRandom = document.getElementById("btn-random");
 const btnCopy = document.getElementById("btn-copy");
+const btnReload = document.getElementById("btn-reload");
 const messageBox = document.getElementById("message");
 const messageTitle = document.getElementById("message-title");
 const messageText = document.getElementById("message-text");
@@ -91,10 +92,12 @@ function lastTitle() {
 function setReady() {
   btnRandom.disabled = messages.length === 0;
   btnRandom.textContent = "Mesaj aleatoriu";
+  btnReload.disabled = false;
 }
 
 // Caută în document mesaje noi și le adaugă la cele salvate.
 async function loadMessages() {
+  btnReload.disabled = true;
   if (messages.length === 0) {
     btnRandom.disabled = true;
     btnRandom.textContent = "Se încarcă mesajele…";
@@ -158,8 +161,14 @@ async function copyMessage() {
 
 btnRandom.addEventListener("click", showRandomMessage);
 btnCopy.addEventListener("click", copyMessage);
+btnReload.addEventListener("click", loadMessages);
 
-// La deschidere: mesajele salvate sunt disponibile imediat, apoi caută doar ce e nou.
+// La deschidere: folosește mesajele salvate. Documentul se descarcă automat
+// doar prima dată (când nu e nimic salvat); altfel, doar la „Caută mesaje noi”.
 messages = readCache();
-if (messages.length) setReady();
-loadMessages();
+if (messages.length) {
+  setReady();
+  statusEl.textContent = `${messages.length} mesaje · ultimul: ${lastTitle()}`;
+} else {
+  loadMessages();
+}

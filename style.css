@@ -155,8 +155,21 @@ button:disabled {
   display: none;
 }
 
+.btn-link {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--blue-dark);
+  text-decoration: underline;
+}
+
 footer {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   font-size: 0.9rem;
   color: var(--muted);
 }
