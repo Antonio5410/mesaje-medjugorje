@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Triumful Inimii Neprihănite – Mesaje Medjugorje</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div class="cover">
@@ -26,12 +26,29 @@
       <button id="btn-copy" class="btn-secondary">Copiază mesajul</button>
     </article>
 
+    <section class="search">
+      <h2 class="section-title">Caută în mesaje</h2>
+      <input id="search-text" class="search-input" type="search" placeholder="Cuvinte cheie, ex: pace rugăciune" autocomplete="off">
+      <div class="filters">
+        <select id="f-year" aria-label="An"><option value="">Orice an</option></select>
+        <select id="f-month" aria-label="Lună"><option value="">Orice lună</option></select>
+        <select id="f-day" aria-label="Zi"><option value="">Orice zi</option></select>
+        <select id="f-visionary" aria-label="Vizionar"><option value="">Orice vizionar</option></select>
+      </div>
+      <div class="search-info">
+        <span id="search-count"></span>
+        <button id="btn-clear" class="btn-link hidden">Șterge filtrele</button>
+      </div>
+      <div id="results" class="results"></div>
+      <button id="btn-more" class="btn-secondary btn-more hidden">Arată mai multe</button>
+    </section>
+
     <footer>
       <span id="status">Se încarcă…</span>
       <button id="btn-reload" class="btn-link">Caută mesaje noi</button>
     </footer>
   </main>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
