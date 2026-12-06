@@ -1,3 +1,13 @@
+:root {
+  --bg: #f3f7fb;
+  --ink: #2b2b2b;
+  --navy: #1f3a5f;
+  --blue: #3d7cc0;      /* albastrul steagului */
+  --blue-dark: #2c5f97;
+  --heart: #c0392b;
+  --muted: #6b7380;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,15 +15,40 @@
 body {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  background: #f7f5f0;
-  color: #2b2b2b;
+  background: var(--bg);
+  color: var(--ink);
   line-height: 1.6;
 }
 
+/* ---------- Poza de copertă ---------- */
+.cover {
+  position: relative;
+  height: clamp(220px, 50vw, 560px);
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+/* trecere lină din poză în fundalul paginii */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+/* ---------- Conținut ---------- */
 .container {
   max-width: 680px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 8px 20px 40px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -25,13 +60,31 @@ header {
 
 h1 {
   margin: 0;
-  font-size: 1.8rem;
-  color: #1f3a5f;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: var(--navy);
 }
 
 .subtitle {
   margin: 6px 0 0;
-  color: #666;
+  color: var(--muted);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 220px;
+  margin: 14px auto 0;
+  color: var(--heart);
+  font-size: 0.9rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #c9d6e5;
 }
 
 button {
@@ -46,29 +99,35 @@ button:disabled {
 
 .btn-primary {
   align-self: center;
-  padding: 14px 32px;
+  padding: 14px 34px;
   font-size: 1.1rem;
   border: none;
-  border-radius: 8px;
-  background: #1f3a5f;
+  border-radius: 999px;
+  background: var(--blue);
   color: #fff;
+  box-shadow: 0 6px 16px rgba(61, 124, 192, 0.3);
+  transition: background 0.2s, transform 0.15s;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #2c4f7c;
+  background: var(--blue-dark);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-secondary {
   padding: 8px 18px;
   font-size: 0.95rem;
-  border: 1px solid #1f3a5f;
-  border-radius: 6px;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
   background: transparent;
-  color: #1f3a5f;
+  color: var(--blue-dark);
 }
 
 .btn-secondary:hover {
-  background: #1f3a5f;
+  background: var(--blue);
   color: #fff;
 }
 
@@ -77,21 +136,22 @@ button:disabled {
   background: none;
   padding: 0;
   font-size: 0.9rem;
-  color: #1f3a5f;
+  color: var(--blue-dark);
   text-decoration: underline;
 }
 
 .message {
   background: #fff;
-  border-radius: 10px;
+  border-radius: 12px;
+  border-top: 4px solid var(--blue);
   padding: 24px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 18px rgba(31, 58, 95, 0.08);
 }
 
 .message h2 {
   margin: 0 0 12px;
   font-size: 1.05rem;
-  color: #1f3a5f;
+  color: var(--navy);
 }
 
 .message p {
@@ -111,5 +171,5 @@ footer {
   gap: 12px;
   flex-wrap: wrap;
   font-size: 0.9rem;
-  color: #777;
+  color: var(--muted);
 }
