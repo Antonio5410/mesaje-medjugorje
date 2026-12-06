@@ -9,7 +9,6 @@ const MONTHS = {
 };
 
 const btnRandom = document.getElementById("btn-random");
-const btnReload = document.getElementById("btn-reload");
 const btnCopy = document.getElementById("btn-copy");
 const messageBox = document.getElementById("message");
 const messageTitle = document.getElementById("message-title");
@@ -92,12 +91,10 @@ function lastTitle() {
 function setReady() {
   btnRandom.disabled = messages.length === 0;
   btnRandom.textContent = "Mesaj aleatoriu";
-  btnReload.disabled = false;
 }
 
 // Caută în document mesaje noi și le adaugă la cele salvate.
 async function loadMessages() {
-  btnReload.disabled = true;
   if (messages.length === 0) {
     btnRandom.disabled = true;
     btnRandom.textContent = "Se încarcă mesajele…";
@@ -160,7 +157,6 @@ async function copyMessage() {
 }
 
 btnRandom.addEventListener("click", showRandomMessage);
-btnReload.addEventListener("click", loadMessages);
 btnCopy.addEventListener("click", copyMessage);
 
 // La deschidere: mesajele salvate sunt disponibile imediat, apoi caută doar ce e nou.
